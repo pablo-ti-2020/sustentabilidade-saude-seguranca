@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustentabilidade e Segurança do Trabalho</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f2f4f8}
+header{background:linear-gradient(135deg,#006633,#33cc66);color:white;padding:20px;text-align:center}
+section{padding:16px}
+.card{background:white;border-radius:12px;padding:14px;margin-bottom:16px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+.rule{font-size:14px;margin-bottom:8px}
+.question{margin-bottom:22px}
+label{display:block;background:#eef1f6;padding:8px;border-radius:8px;margin-bottom:6px;cursor:pointer}
+.correct{background:#d4edda!important}
+.wrong{background:#f8d7da!important}
+.explanation{display:none;font-size:13px;margin-top:6px}
+button{width:100%;padding:14px;background:#006633;color:white;border:none;border-radius:12px;font-size:18px;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🛡️ Sustentabilidade, Saúde e Segurança do Trabalho</h1>
+<p>Aprenda conceitos, prevenção e práticas de campo</p>
+</header>
+
+<section>
+
+<div class="card">
+<h2>⚠️ Segurança no Trabalho</h2>
+<div class="rule">1. Acidentes de trabalho: Conceitos, Tipos e Características.</div>
+<div class="rule">2. Agentes agressores à saúde: Físicos, Químicos e Biológicos.</div>
+<div class="rule">3. Equipamentos de proteção individual e coletiva: Tipos e Funções.</div>
+<div class="rule">4. Projetos de segurança: Regulamentadoras, OHSAS, PPRA, PCMSO.</div>
+</div>
+
+<div class="card">
+<h2>🛑 Prevenção de Acidentes</h2>
+<div class="rule">1. Mapa de riscos: Finalidades e leitura.</div>
+<div class="rule">2. Inspeções de segurança: Identificação de não conformidades.</div>
+<div class="rule">3. Sinalizações de segurança: Tipos e importância.</div>
+<div class="rule">4. Prevenção e combate a incêndio: Conceito e PPCI.</div>
+<div class="rule">5. PPRA: Conceito e Finalidades.</div>
+</div>
+
+<div class="card">
+<h2>💚 Saúde no Trabalho</h2>
+<div class="rule">1. Comportamento seguro no dia a dia.</div>
+<div class="rule">2. Qualidade de vida e impactos no trabalho: Cuidados com a saúde, prevenção de doenças, saúde mental e controle do estresse.</div>
+</div>
+
+<div class="card">
+<h2>🏥 Saúde Ocupacional</h2>
+<div class="rule">1. Conceito de saúde ocupacional.</div>
+<div class="rule">2. Exposição ao risco e avaliação de perigos.</div>
+</div>
+
+<div class="card">
+<h2>🌎 Desenvolvimento Sustentável</h2>
+<div class="rule">1. Meio Ambiente, Recursos Naturais e Sustentabilidade.</div>
+<div class="rule">2. Produção e consumo inteligente: Uso racional de recursos e energia.</div>
+</div>
+
+<div class="card">
+<h2>🏭 Poluição Industrial</h2>
+<div class="rule">1. Definição de poluição industrial e resíduos.</div>
+<div class="rule">2. Alternativas de prevenção:</div>
+<div class="rule">2.1 Ciclo de Vida: Definição e fases.</div>
+<div class="rule">2.2 Logística Reversa: Definição e objetivo.</div>
+<div class="rule">2.3 Produção mais limpa: Definição e fases.</div>
+<div class="rule">2.4 Economia Circular: Definição e princípios.</div>
+</div>
+
+<div class="card">
+<h2>🎯 Quiz Prático</h2>
+
+<script>
+const perguntas = [
+["O que caracteriza um agente químico no trabalho?",0,"Agentes químicos são substâncias como gases, vapores ou poeiras que podem causar doenças ou intoxicações. Reconhecê-los é fundamental para prevenção."],
+["O que é PPRA?",1,"PPRA é o Programa de Prevenção de Riscos Ambientais. Ele identifica riscos no ambiente de trabalho e define medidas de prevenção."],
+["Qual a finalidade de um mapa de riscos?",2,"O mapa de riscos identifica visualmente as áreas perigosas no ambiente de trabalho e ajuda a prevenir acidentes."],
+["O que é considerado comportamento seguro?",3,"Comportamento seguro envolve seguir normas, usar EPIs corretamente e adotar atitudes preventivas para reduzir riscos de acidentes."],
+["Qual princípio da economia circular?",0,"Reduzir, reutilizar e reciclar materiais de forma contínua para diminuir impacto ambiental e uso de recursos naturais."],
+["O que é PPCI?",1,"PPCI é o Plano de Prevenção e Proteção Contra Incêndios. Ele define medidas para evitar e combater incêndios em edificações e áreas de trabalho."],
+["Qual função dos EPIs?",2,"Os Equipamentos de Proteção Individual protegem o trabalhador de riscos específicos, como capacetes, luvas e óculos."],
+["O que é produção mais limpa?",3,"Produção mais limpa consiste em reduzir desperdícios e poluição na fonte, otimizando processos e insumos de maneira sustentável."]
+];
+
+document.write(perguntas.map((p,i)=>`
+<div class="question">
+<p><strong>Exercício ${i+1}:</strong> ${p[0]}</p>
+<label><input type="radio" name="q${i}" value="0"> Opção A</label>
+<label><input type="radio" name="q${i}" value="1"> Opção B</label>
+<label><input type="radio" name="q${i}" value="2"> Opção C</label>
+<label><input type="radio" name="q${i}" value="3"> Opção D</label>
+<div class="explanation">${p[2]}</div>
+</div>
+`).join(""));
+</script>
+
+<button onclick="corrigir()">Enviar respostas</button>
+</div>
+
+</section>
+
+<script>
+function corrigir(){
+document.querySelectorAll('.question').forEach((q,idx)=>{
+const correta=perguntas[idx][1];
+q.querySelectorAll('label').forEach(l=>{
+const i=l.querySelector('input');
+if(i.checked){
+if(Number(i.value)===correta){l.classList.add('correct')}
+else{l.classList.add('wrong')}
+q.querySelector('.explanation').style.display="block";
+}
+});
+});
+}
+</script>
+
+</body>
+</html>
+g
